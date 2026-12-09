@@ -24,7 +24,7 @@ export interface Kingdom {
 
 /**
  * Fuente única de datos de los reinos. Añadir un reino o criatura aquí actualiza toda la web.
- * Textos: borrador de "Garabatia: textos de los 4 reinos y sus criaturas" (Notion), pendiente de revisión.
+ * Textos: "Garabatia: textos de los 4 reinos y sus criaturas" (Notion), validados por Patricia (9-dic-2026).
  */
 export const kingdoms: readonly Kingdom[] = [
   {
