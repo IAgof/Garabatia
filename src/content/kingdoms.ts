@@ -61,3 +61,8 @@ export const kingdoms: readonly Kingdom[] = [
 export function getKingdom(slug: string): Kingdom | undefined {
   return kingdoms.find((k) => k.slug === slug);
 }
+
+/** Reino al que lleva una cara del dado (Sol, Hoja, Ola o Llama). Estrella y Pergamino no tienen reino. */
+export function kingdomForFace(face: string): Kingdom | undefined {
+  return kingdoms.find((k) => k.symbol === face);
+}

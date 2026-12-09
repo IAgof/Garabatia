@@ -424,3 +424,94 @@ footer {
 footer p {
   margin-bottom: 0.6em;
 }
+
+/* Guía de caras del dado */
+.caras {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .caras {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.cara-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-left: 8px solid var(--reino, var(--tinta));
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.cara-card svg {
+  flex: none;
+}
+.cara-card h3 {
+  margin: 0 0 2px;
+}
+.cara-card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.reino-tag {
+  font-weight: 700;
+  font-size: 0.85rem !important;
+  color: var(--tinta);
+}
+.reino-tag.grande {
+  font-size: inherit !important;
+  border-bottom: 5px solid var(--reino);
+}
+
+/* Animación de rodar */
+.dado-escena {
+  display: inline-flex;
+}
+.dado-escena.rodando {
+  animation: rodar 0.45s ease-in-out infinite;
+}
+@keyframes rodar {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-16px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(0) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(270deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dado-escena.rodando {
+    animation: none;
+  }
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.btn.claro-borde {
+  background: var(--blanco);
+  color: var(--verde-osc);
+  border: 3px solid var(--verde-osc);
+  padding: 11px 23px;
+}
+.btn.claro-borde:hover,
+.btn.claro-borde:focus-visible {
+  background: var(--amarillo);
+}
