@@ -20,7 +20,7 @@ Next.js (App Router) + React + TypeScript. Se exporta como sitio estático: sirv
 
 ## Antes de publicar
 
-1. Copiar `.env.example` a `.env.local` y poner `NEXT_PUBLIC_SITE_URL` y `NEXT_PUBLIC_SIGNUP_ENDPOINT` (servicio de correo, recibe `{"email","consent","source"}` por POST). Sin endpoint, el formulario es una demo y no guarda nada.
+1. Copiar `.env.example` a `.env.local` y poner `NEXT_PUBLIC_SITE_URL` y `NEXT_PUBLIC_SIGNUP_ENDPOINT` (la URL `action` del formulario incrustado de MailerLite). Sin endpoint, el formulario es una demo y no guarda nada. En GitHub Pages, definir la variable `SIGNUP_ENDPOINT` en Settings > Secrets and variables > Actions > Variables.
 2. Poner en `public/`: `logo-garabatos.jpg` y `garabatia-escena.jpg` (16:9).
 3. Completar `src/app/privacidad/page.tsx`.
 4. Las reglas del dado son un borrador pendiente de prueba en casa.

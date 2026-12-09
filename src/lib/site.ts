@@ -9,4 +9,6 @@ export const site = {
   launch: { label: 'sábado 6 de febrero de 2027', iso: '2027-02-06' },
   /** Endpoint del servicio de correo. Si no existe, el formulario funciona en modo demo. */
   signupEndpoint: process.env.NEXT_PUBLIC_SIGNUP_ENDPOINT ?? '',
+  /** Nombre del campo del correo en el formulario del servicio (MailerLite: fields[email]). */
+  signupField: process.env.NEXT_PUBLIC_SIGNUP_FIELD ?? 'fields[email]',
 } as const;
