@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { CSSProperties } from 'react';
+import { asset } from '@/lib/asset';
 import { SignupSection } from '@/components/SignupSection';
 import { SymbolIcon } from '@/components/SymbolIcon';
 import { getKingdom, kingdoms } from '@/content/kingdoms';
@@ -28,6 +29,7 @@ export default async function KingdomPage({ params }: Props) {
   if (!kingdom) notFound();
 
   const others = kingdoms.filter((k) => k.slug !== kingdom.slug);
+  const cards = kingdom.creatures.filter((c) => c.card);
 
   return (
     <>
@@ -65,6 +67,28 @@ export default async function KingdomPage({ params }: Props) {
           </p>
         </div>
       </section>
+
+      {cards.length > 0 ? (
+        <section className="fondo-blanco">
+          <div className="wrap">
+            <h2>Cartas del Torneo</h2>
+            <p>Así serán las cartas de criatura de este reino en el fascículo 0. Son un borrador y pueden cambiar.</p>
+            <ul className="cartas">
+              {cards.map((c) => (
+                <li key={c.name}>
+                  <img
+                    src={asset(`/cartas/${c.card}.jpg`)}
+                    alt={`Carta de ${c.name}, ${kingdom.name}`}
+                    width={600}
+                    height={948}
+                    loading="lazy"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <SignupSection />
 

@@ -543,3 +543,26 @@ footer p {
 .criaturas p {
   margin: 0;
 }
+
+/* Cartas de criatura */
+.cartas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  max-width: 720px;
+}
+@media (min-width: 560px) {
+  .cartas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cartas img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--tinta);
+}
