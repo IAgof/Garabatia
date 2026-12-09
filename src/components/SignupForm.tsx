@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useId, useState, type FormEvent } from 'react';
 import { submitSignup } from '@/lib/signup';
 
@@ -78,7 +79,7 @@ export function SignupForm() {
       </button>
       <p className="nota-peq">
         Responsable: Iago, de Garabatos de Familia. Uso tu correo solo para estos avisos.{' '}
-        <a href="/privacidad/">Más información</a>.
+        <Link href="/privacidad/">Más información</Link>.
       </p>
     </form>
   );
