@@ -2,6 +2,11 @@ import type { KingdomSymbol } from '@/game/dice';
 
 export type KingdomSlug = 'amarillo' | 'verde' | 'azul' | 'rojo';
 
+export interface Creature {
+  name: string;
+  text: string;
+}
+
 export interface Kingdom {
   slug: KingdomSlug;
   name: string;
@@ -10,11 +15,17 @@ export interface Kingdom {
   symbol: KingdomSymbol;
   sport: string;
   setting: string;
-  creatures: string[];
+  /** Primera frase: se usa en la portada. */
   intro: string;
+  /** Resto del texto del reino: solo en su página. */
+  body: string;
+  creatures: readonly Creature[];
 }
 
-/** Fuente única de datos de los reinos. Añadir un reino o criatura aquí actualiza toda la web. */
+/**
+ * Fuente única de datos de los reinos. Añadir un reino o criatura aquí actualiza toda la web.
+ * Textos: borrador de "Garabatia: textos de los 4 reinos y sus criaturas" (Notion), pendiente de revisión.
+ */
 export const kingdoms: readonly Kingdom[] = [
   {
     slug: 'amarillo',
@@ -23,8 +34,14 @@ export const kingdoms: readonly Kingdom[] = [
     symbol: 'sol',
     sport: 'Fútbol de luz',
     setting: 'Dunas y templo del sol',
-    creatures: ['Fénix', 'Centauros', 'Genios', 'Gárgola con guante de portero'],
-    intro: 'Donde el sol nunca se pone y el balón es una bola de luz que hay que atrapar.',
+    intro: 'Aquí el sol no se pone nunca.',
+    body: 'Entre dunas doradas se alza el templo del sol, y en su campo se juega el fútbol de luz: el balón es una bola de luz que se escapa y rebota, y hay que atraparla antes de que se apague. Gana quien mejor se coordina con su equipo.',
+    creatures: [
+      { name: 'Fénix', text: 'El ave de fuego que renace de sus cenizas. Si la bola se apaga, la vuelve a encender.' },
+      { name: 'Centauros', text: 'Los más veloces del campo, siempre los primeros en llegar a la bola, pero les cuesta parar.' },
+      { name: 'Genios', text: 'Salen de sus lámparas y, una vez por partido, hacen que la bola de luz brille más fuerte. Ojo con lo que pides.' },
+      { name: 'Gárgola con guante de portero', text: 'De piedra, casi imposible de batir. Atrapa la bola de luz al vuelo y solo sonríe cuando la salva.' },
+    ],
   },
   {
     slug: 'verde',
@@ -33,8 +50,14 @@ export const kingdoms: readonly Kingdom[] = [
     symbol: 'hoja',
     sport: 'Carreras de orientación y de grifos',
     setting: 'El bosque',
-    creatures: ['Duendes', 'Hadas', 'Gnomos', 'Faunos con flauta'],
-    intro: 'Un bosque lleno de atajos donde gana quien mejor sabe leer el camino.',
+    intro: 'Un bosque enorme, lleno de atajos y árboles que parecen todos iguales.',
+    body: 'Aquí no gana el más rápido, sino quien mejor lee el camino. Se corre con mapa y brújula, y también sobre grifos.',
+    creatures: [
+      { name: 'Duendes', text: 'Pequeños y traviesos. Conocen cada atajo y a veces cambian las señales de sitio.' },
+      { name: 'Hadas', text: 'Vuelan entre las hojas e iluminan el sendero a quien las trata bien.' },
+      { name: 'Gnomos', text: 'Guardianes del bosque. Lentos, pero nunca se pierden.' },
+      { name: 'Faunos con flauta', text: 'Sus melodías avisan de lo que hay tras la curva.' },
+    ],
   },
   {
     slug: 'azul',
@@ -43,8 +66,14 @@ export const kingdoms: readonly Kingdom[] = [
     symbol: 'ola',
     sport: 'Regatas y pruebas de agua',
     setting: 'La costa',
-    creatures: ['Sirenas', 'Tritones', 'Hipocampos', 'Medusas luminosas'],
-    intro: 'Mareas, regatas y criaturas que brillan cuando cae la tarde.',
+    intro: 'Una costa de mareas y bahías donde las regatas empiezan al amanecer.',
+    body: 'Las pruebas de agua piden equilibrio, buen ojo con el viento y trabajo en equipo. Al caer la tarde, el mar se enciende con luces de colores.',
+    creatures: [
+      { name: 'Sirenas', text: 'Cantan para marcar el ritmo de las remadas. Cuidado, su canto despista.' },
+      { name: 'Tritones', text: 'Guardianes de las corrientes. Saben dónde está la corriente más rápida.' },
+      { name: 'Hipocampos', text: 'Caballitos de mar gigantes que tiran de las barcas y adoran las carreras.' },
+      { name: 'Medusas luminosas', text: 'Iluminan la costa al anochecer y marcan la meta de las pruebas nocturnas.' },
+    ],
   },
   {
     slug: 'rojo',
@@ -53,8 +82,14 @@ export const kingdoms: readonly Kingdom[] = [
     symbol: 'llama',
     sport: 'Puntería y lanzamientos',
     setting: 'El volcán',
-    creatures: ['Orcos', 'Goblins', 'Wivernas', 'Mandrágoras dormilonas'],
-    intro: 'Un volcán con mucha fuerza, mucho lío y muy buen humor.',
+    intro: 'Un volcán con mucha fuerza y muy buen humor.',
+    body: 'En sus laderas se practican la puntería y los lanzamientos: bolas de ceniza, aros de lava enfriada y dianas que humean. Se acierta a base de ensayar y de reírse de los fallos.',
+    creatures: [
+      { name: 'Orcos', text: 'Enormes y fuertes, lanzan lejos pero no siempre hacia donde apuntan.' },
+      { name: 'Goblins', text: 'Pequeños y rápidos, siempre tienen un plan, casi nunca bueno.' },
+      { name: 'Wivernas', text: 'Dragoncitos que cambian las dianas de sitio en pleno vuelo. Cuando crees que has apuntado bien, ¡zas!, ya no está donde estaba.' },
+      { name: 'Mandrágoras dormilonas', text: 'Roncan junto al volcán. Si las despiertas gritan, y puntúa el que no se asuste.' },
+    ],
   },
 ];
 

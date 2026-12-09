@@ -14,9 +14,7 @@ export function KingdomCard({ kingdom }: { kingdom: Kingdom }) {
       <div className="cuerpo">
         <h3>{kingdom.name}</h3>
         <p className="deporte">{kingdom.sport}</p>
-        <p className="crit">
-          {kingdom.setting}. {kingdom.creatures.join(', ')}.
-        </p>
+        <p className="crit">{kingdom.intro}</p>
         <Link className="mas" href={`/reinos/${kingdom.slug}/`}>
           Conocer el reino
         </Link>

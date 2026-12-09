@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const kingdom = getKingdom(slug);
   if (!kingdom) return {};
-  return { title: kingdom.name, description: `${kingdom.intro} Deporte: ${kingdom.sport}.` };
+  return { title: kingdom.name, description: `${kingdom.intro} ${kingdom.body}` };
 }
 
 export default async function KingdomPage({ params }: Props) {
@@ -41,6 +41,7 @@ export default async function KingdomPage({ params }: Props) {
             <h1>{kingdom.name}</h1>
           </div>
           <p className="lema">{kingdom.intro}</p>
+          <p>{kingdom.body}</p>
           <p>
             <strong>Deporte:</strong> {kingdom.sport}. <strong>Lugar:</strong> {kingdom.setting}.{' '}
             <strong>Símbolo del dado:</strong> {DICE_EFFECT[kingdom.symbol].label}.
@@ -51,9 +52,12 @@ export default async function KingdomPage({ params }: Props) {
       <section>
         <div className="wrap">
           <h2>Criaturas del reino</h2>
-          <ul className="chips">
+          <ul className="criaturas">
             {kingdom.creatures.map((c) => (
-              <li key={c}>{c}</li>
+              <li key={c.name}>
+                <h3>{c.name}</h3>
+                <p>{c.text}</p>
+              </li>
             ))}
           </ul>
           <p className="nota-peq" style={{ marginTop: 18 }}>

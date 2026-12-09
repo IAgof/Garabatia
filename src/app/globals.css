@@ -515,3 +515,31 @@ footer p {
 .btn.claro-borde:focus-visible {
   background: var(--amarillo);
 }
+
+/* Criaturas de cada reino */
+.criaturas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .criaturas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.criaturas li {
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-left: 8px solid var(--reino);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.criaturas h3 {
+  margin-bottom: 0.25em;
+}
+.criaturas p {
+  margin: 0;
+}

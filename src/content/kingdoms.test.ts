@@ -16,4 +16,14 @@ describe('reinos y dado', () => {
   it('todos los símbolos de reino existen como cara del dado', () => {
     for (const k of kingdoms) expect(DICE_FACES).toContain(k.symbol);
   });
+
+  it('cada reino tiene cuatro criaturas con nombre y texto', () => {
+    for (const k of kingdoms) {
+      expect(k.creatures).toHaveLength(4);
+      for (const c of k.creatures) {
+        expect(c.name.length).toBeGreaterThan(0);
+        expect(c.text.length).toBeGreaterThan(0);
+      }
+    }
+  });
 });
