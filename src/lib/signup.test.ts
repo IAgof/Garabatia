@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSignupBody, isValidEmail } from './signup';
+import { buildSignupBody, isValidEmail, parseSignupResponse } from './signup';
 
 describe('formulario de avisos', () => {
   it('valida correos', () => {
@@ -14,5 +14,12 @@ describe('formulario de avisos', () => {
     expect(body.get('fields[email]')).toBe('familia@correo.com');
     expect(body.get('ml-submit')).toBe('1');
     expect(body.get('anticsrf')).toBe('true');
+  });
+
+  it('interpreta las respuestas de MailerLite', () => {
+    expect(parseSignupResponse({ success: true })).toBeNull();
+    expect(parseSignupResponse(null)).toBeNull();
+    expect(parseSignupResponse({ success: false, errors: { fields: { email: ['invalid'] } } })).toMatch(/correo/);
+    expect(parseSignupResponse({ success: false })).toMatch(/guardar/);
   });
 });
