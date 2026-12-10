@@ -17,14 +17,24 @@ export function buildSignupBody(email: string, field: string = site.signupField)
   return body;
 }
 
+/** Reúne los textos de error que devuelve MailerLite (cualquier nivel de anidación). */
+export function collectErrorText(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(collectErrorText);
+  if (value && typeof value === 'object') return Object.values(value).flatMap(collectErrorText);
+  return [];
+}
+
 /** Interpreta la respuesta JSON de MailerLite. Devuelve un mensaje de error o null si todo fue bien. */
 export function parseSignupResponse(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
-  const d = data as { success?: unknown; errors?: unknown };
+  const d = data as { success?: unknown; errors?: unknown; message?: unknown };
   if (d.success !== false) return null;
-  const text = JSON.stringify(d.errors ?? '');
-  if (/email/i.test(text)) return 'Ese correo no parece válido. Revísalo e inténtalo de nuevo.';
-  return 'No hemos podido guardar tu correo. Inténtalo de nuevo en unos minutos.';
+  const detail = [...collectErrorText(d.errors), ...collectErrorText(d.message)].join(' / ').slice(0, 160);
+  const base = /email/i.test(detail)
+    ? 'Ese correo no parece válido o no se puede suscribir. Revísalo e inténtalo de nuevo.'
+    : 'No hemos podido guardar tu correo. Inténtalo de nuevo en unos minutos.';
+  return detail ? `${base} (Detalle: ${detail})` : base;
 }
 
 /**
@@ -41,7 +51,10 @@ export async function submitSignup(email: string): Promise<SignupResult> {
     const res = await fetch(site.signupEndpoint, { method: 'POST', body: buildSignupBody(email) });
     const data: unknown = await res.json().catch(() => null);
     const error = parseSignupResponse(data);
-    if (error) return { ok: false, error };
+    if (error) {
+      console.warn('MailerLite respondió con un error:', data);
+      return { ok: false, error };
+    }
     if (!res.ok && data === null) return { ok: false, error: 'No hemos podido guardar tu correo. Inténtalo de nuevo.' };
     return { ok: true, demo: false };
   } catch {

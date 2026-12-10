@@ -21,5 +21,6 @@ describe('formulario de avisos', () => {
     expect(parseSignupResponse(null)).toBeNull();
     expect(parseSignupResponse({ success: false, errors: { fields: { email: ['invalid'] } } })).toMatch(/correo/);
     expect(parseSignupResponse({ success: false })).toMatch(/guardar/);
+    expect(parseSignupResponse({ success: false, errors: { form: ['Form not active'] } })).toMatch(/Form not active/);
   });
 });
