@@ -30,11 +30,12 @@ export function parseSignupResponse(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
   const d = data as { success?: unknown; errors?: unknown; message?: unknown };
   if (d.success !== false) return null;
-  const detail = [...collectErrorText(d.errors), ...collectErrorText(d.message)].join(' / ').slice(0, 160);
+  // El detalle del servicio (en inglés) solo se usa para decidir el mensaje; se ve en la consola del navegador.
+  const detail = [...collectErrorText(d.errors), ...collectErrorText(d.message)].join(' / ');
   const base = /email/i.test(detail)
     ? 'Ese correo no parece válido o no se puede suscribir. Revísalo e inténtalo de nuevo.'
     : 'No hemos podido guardar tu correo. Inténtalo de nuevo en unos minutos.';
-  return detail ? `${base} (Detalle: ${detail})` : base;
+  return base;
 }
 
 /**
