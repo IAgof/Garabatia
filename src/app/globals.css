@@ -566,3 +566,12 @@ footer p {
   border-radius: 18px;
   box-shadow: 0 4px 0 var(--tinta);
 }
+
+/* Páginas de texto legal */
+.legal {
+  max-width: 720px;
+}
+.legal h2 {
+  margin-top: 1.6em;
+  font-size: 1.35rem;
+}
