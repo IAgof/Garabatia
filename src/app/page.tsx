@@ -3,7 +3,7 @@ import { KingdomCard } from '@/components/KingdomCard';
 import { SceneImage } from '@/components/SceneImage';
 import { SignupSection } from '@/components/SignupSection';
 import { SymbolIcon } from '@/components/SymbolIcon';
-import { fasciculoParts, torneoSteps } from '@/content/home';
+import { fasciculoParts, humans, originStory, torneoSteps } from '@/content/home';
 import { kingdoms } from '@/content/kingdoms';
 import { DICE_EFFECT, DICE_FACES } from '@/game/dice';
 import { site } from '@/lib/site';
@@ -24,8 +24,26 @@ export default function HomePage() {
             Quiero que me avisen cuando salga
           </Link>
           <p className="nota-peq" style={{ marginTop: 14 }}>
-            Para familias con niños de 6 a 12 años. Primer lanzamiento previsto: {site.launch.label}.
+            Para familias con niños de 6 a 12 años. Primer lanzamiento, gratis: El Pergamino del Torneo ({site.launch.label}).
           </p>
+        </div>
+      </section>
+
+      <section id="origen">
+        <div className="wrap historia">
+          <h2>El origen del Torneo</h2>
+          {originStory.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+          <h3 style={{ marginTop: '1.6em' }}>Quién juega y quién cuenta</h3>
+          <div className="cuadricula dos">
+            {humans.map((h) => (
+              <div className="tarjeta" key={h.title}>
+                <h3>{h.title}</h3>
+                <p>{h.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -44,7 +62,7 @@ export default function HomePage() {
       <section id="fasciculo">
         <div className="wrap">
           <h2>Qué trae cada fascículo</h2>
-          <p>Un PDF de 10 a 12 páginas para imprimir en casa, pensado para jugar sin prisas.</p>
+          <p>Cada fascículo de reino (del 1 al 4) es un PDF de 10 a 12 páginas para imprimir en casa, pensado para jugar sin prisas.</p>
           <div className="cuadricula">
             {fasciculoParts.map((p, i) => (
               <div className="tarjeta" key={p.title}>
@@ -54,6 +72,10 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          <p style={{ marginTop: 20 }}>
+            <strong>Antes de todos ellos, el fascículo 0, gratis.</strong> El Pergamino del Torneo trae el mapa de
+            Garabatia, el tablero base, el dado de símbolos y las reglas sencillas y avanzadas.
+          </p>
         </div>
       </section>
 

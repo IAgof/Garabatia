@@ -575,3 +575,13 @@ footer p {
   margin-top: 1.6em;
   font-size: 1.35rem;
 }
+
+/* Origen del Torneo */
+.historia {
+  max-width: 720px;
+}
+@media (min-width: 640px) {
+  .cuadricula.dos {
+    grid-template-columns: 1fr 1fr;
+  }
+}

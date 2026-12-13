@@ -7,7 +7,7 @@ export function SignupSection() {
         <div className="aviso-form">
           <h2>Entérate cuando salga</h2>
           <p>
-            Déjanos tu correo y te escribiremos cuando esté listo el primer fascículo. Sin spam y sin compartir tu
+            Déjanos tu correo y te escribiremos cuando salga el primer fascículo, que será gratis. Sin spam y sin compartir tu
             dirección con nadie.
           </p>
           <SignupForm />
