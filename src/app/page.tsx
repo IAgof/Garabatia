@@ -17,7 +17,7 @@ export default function HomePage() {
           <span className="etiqueta">Fantasía para imprimir y jugar en familia</span>
           <h1>{site.title}</h1>
           <p className="lema">
-            Cuatro reinos compiten cada año en el Torneo de Garabatia. Cada fascículo es el kit de un reino: un
+            Cuatro reinos compiten cada dos años en el Torneo de Garabatia. Cada fascículo es el kit de un reino: un
             cuento, una manualidad, un juego de mesa y cromos para coleccionar. Todos encajan en el mismo tablero.
           </p>
           <Link className="btn" href="/#avisame">
